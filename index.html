@@ -14,17 +14,16 @@
     color-scheme: light;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: var(--bg); scroll-snap-type: y proximity; }
+  html { background: var(--bg); }
   body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 18px; line-height: 1.55; }
   a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   a:hover { color: var(--muted); }
   a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
-  .screen { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 56px 40px; scroll-snap-align: start; }
+  .screen { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 56px 40px }
   .in { width: 100%; max-width: 1240px; }
   /* Each project sits alone in the window: a screenshot never shares the screen with another. */
-  section.screen { min-height: 0; padding-top: 50vh; padding-bottom: 50vh; scroll-snap-align: none; }
-  section.screen .in { scroll-snap-align: center; }
+  section.screen { min-height: 0; padding-top: 50vh; padding-bottom: 50vh; }
 
   .hero .in { text-align: center; }
   h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 600; line-height: 1.1; }
@@ -48,7 +47,6 @@
   footer p { margin-top: 6px; }
 
   @media (max-width: 860px) {
-    html { scroll-snap-type: none; }
     .screen { padding: 48px 20px; }
     section.screen { padding-top: 40vh; padding-bottom: 40vh; }
     .proj { width: 100%; min-width: 0; }
