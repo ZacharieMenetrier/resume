@@ -26,15 +26,13 @@
   section.screen { min-height: 0; padding-top: 35vh; padding-bottom: 35vh; }
 
   .hero { position: relative; }
-  .hero .in { text-align: center; }
-  .cue { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); font-size: 0.85rem; letter-spacing: 0.04em; text-decoration: none; }
-  .cue::after { content: ""; width: 1px; height: 40px; background: var(--muted); }
+  .hero .in { max-width: 34rem; text-align: left; }
+  .cue { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); color: var(--muted); font-size: 1.15rem; text-decoration: none; }
   .cue:hover { color: var(--text); }
-  .cue:hover::after { background: var(--text); }
   html { scroll-behavior: smooth; }
   h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 600; line-height: 1.1; }
   .lead { margin-top: 12px; font-size: 1.25rem; color: var(--muted); }
-  .intro { max-width: 32em; margin: 56px auto 0; font-size: 1.3rem; line-height: 1.6; }
+  .intro { margin: 48px 0 0; font-size: 1.3rem; line-height: 1.6; }
   .intro p + p { margin-top: 18px; }
 
   .proj { width: min(100%, 1180px); }
