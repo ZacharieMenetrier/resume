@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zacharie Ménétrier</title>
+<style>
+  /* One narrow column, plain type, no boxes. Each project: title, optional picture, a few lines, a link. */
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --font: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 18px; line-height: 1.55; }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 20px 96px; }
+  a { color: var(--text); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--muted); }
+  a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  h1 { font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+  .lead { margin-top: 6px; color: var(--muted); }
+
+  .intro { margin-top: 36px; }
+  .intro p { margin-top: 12px; }
+  h3 { margin-top: 72px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  h3 + section { margin-top: 20px; }
+  p.meta { margin-top: 2px; color: var(--muted); font-size: 0.85rem; }
+  section { margin-top: 56px; }
+  h2 { font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+  img { display: block; width: 100%; height: auto; margin-top: 14px; }
+  p { margin-top: 12px; }
+  p.link { margin-top: 8px; }
+  p.about { margin-top: 6px; color: var(--muted); }
+  p.tag { margin-top: 18px; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  h4 { margin-top: 20px; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+  p.story { margin-top: 6px; }
+
+  footer { margin-top: 88px; color: var(--muted); font-size: 0.95rem; }
+  footer p { margin-top: 4px; }
+</style>
+</head>
+<body>
+<main>
+
+  <h1>Zacharie Ménétrier</h1>
+  <p class="lead">Game developer in Umeå.</p>
+  <div class="intro">
+    <p>I'm Zacharie, a game developer in Umeå. I work where code meets art: shaders, procedural worlds, interfaces, and the tools to build them.</p>
+    <p>Below are four projects, three of my own and one from work, each with one thing I found interesting to solve.</p>
+  </div>
+
+  <section>
+    <h2>Concorso</h2>
+    <p class="meta">In development</p>
+    <p class="about">Build a vehicle like you were Leonardo da Vinci, then drive it. A Renaissance game about machines inspired by his designs.</p>
+    <img src="images/concorso-build.jpg" alt="Concorso's build screen: a parts palette on the left and a vessel on calm water with its reflection below." width="1800" height="951">
+    <h4>Old but gold</h4>
+    <p class="story">The water reflection is an old trick. The camera renders the world a second time through a mirrored matrix, with its near plane tilted to the water surface so nothing below the water gets drawn. It is cheap, so it runs on almost any machine, and it still looks good.</p>
+  </section>
+
+  <section>
+    <h2>Dophlin</h2>
+    <p class="meta">Unity, Blender, Python · Open source</p>
+    <p class="about">A PS1-style exploration game with a procedurally generated world. Python scripts in Blender generate it, and Unity renders it with custom shaders.</p>
+    <img src="images/dophlin.jpg" alt="Dophlin: a small elf character on a grassy bank above a river, with blocky trees and cliffs fading into haze." width="1800" height="969">
+    <h4>Distant shadows</h4>
+    <p class="story">The world never moves, so its shadows don't have to be redrawn every frame. The sun's shadow is drawn once into a set of nested maps, each wider than the last, and the largest covers the whole island. A map is only redrawn when the sun has turned enough or the camera leaves its box, and its texel grid snaps in place so shadows don't shimmer. Shadows reach the horizon, and it all runs on a non-gaming laptop.</p>
+    <p class="link"><a href="https://github.com/ZacharieMenetrier/dophlin">github.com/ZacharieMenetrier/dophlin</a></p>
+  </section>
+
+  <section>
+    <h2>Lucarne</h2>
+    <p class="meta">TypeScript · Open source</p>
+    <p class="about">A pixel art game engine with its own editors for sprites, maps, music and sound effects. Open source.</p>
+    <img src="images/lucarne.png" alt="Lucarne's pixel editor open on a small pixel art scene: a cottage, characters, animals and a sword in a stone, with the sprite list on the right." width="1800" height="1130">
+    <h4>Pixel art reinvented</h4>
+    <p class="story">Pixel art editors often show one sprite at a time. In Lucarne all the assets sit on one big canvas, like a mood board, so I can compare them side by side and check animations next to everything else. It has improved my workflow a lot.</p>
+    <p class="link"><a href="https://github.com/ZacharieMenetrier/lucarne">github.com/ZacharieMenetrier/lucarne</a></p>
+  </section>
+
+
+  <section>
+    <h2>Cranked</h2>
+    <p class="about">A downhill mountain bike game from Session Syndicate. I was lead programmer, working on the physics, the terrain and the UI.</p>
+    <img src="images/cranked.jpg" alt="Cranked: a rider in a yellow jersey on a dirt trail between two timing gates, with grass, pines and misty mountains around." width="1800" height="1012">
+    <h4>Erosion simulation</h4>
+    <p class="story">Cranked's mountains start as a base mesh that I run through an erosion simulation, so the slopes and gullies come from the simulation and not from hand sculpting. I also wrote the bike physics. That part is the studio's secret, so I can't say how it works.</p>
+    <p class="link"><a href="https://store.steampowered.com/app/3989790">store.steampowered.com/app/3989790</a></p>
+  </section>
+
+  <footer>
+    <p><a href="mailto:zacharie.menetrier@gmail.com">zacharie.menetrier@gmail.com</a></p>
+    <p><a href="https://github.com/ZacharieMenetrier">github.com/ZacharieMenetrier</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
