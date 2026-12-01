@@ -29,14 +29,16 @@
   .intro { max-width: 32em; margin: 56px auto 0; font-size: 1.3rem; line-height: 1.6; }
   .intro p + p { margin-top: 18px; }
 
-  .proj { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 72px; align-items: start; }
+  .proj { width: min(100%, calc((100vh - 340px) * var(--ar))); width: min(100%, calc((100svh - 340px) * var(--ar))); min-width: 560px; }
+  .txt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 56px; margin-top: 32px; align-items: start; }
   img { display: block; width: 100%; height: auto; }
-  h2 { font-size: 1.3rem; font-weight: 600; line-height: 1; margin-top: -0.06em; }
+  h2 { font-size: 1.3rem; font-weight: 600; line-height: 1.1; }
   p { margin-top: 14px; }
   p.meta { margin-top: 2px; color: var(--muted); font-size: 0.85rem; }
   p.about { margin-top: 6px; color: var(--muted); }
-  h4 { margin-top: 32px; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+  h4 { margin-top: 0; font-size: 1rem; font-weight: 600; line-height: 1.3; }
   p.story { margin-top: 6px; }
+  .txt p:first-child { margin-top: 0; }
   p.link { margin-top: 8px; }
 
   footer.screen { text-align: center; color: var(--muted); font-size: 1.05rem; }
@@ -45,7 +47,8 @@
   @media (max-width: 860px) {
     html { scroll-snap-type: none; }
     .screen { padding: 48px 20px; }
-    .proj { grid-template-columns: 1fr; gap: 18px; }
+    .proj { width: 100%; min-width: 0; }
+    .txt { grid-template-columns: 1fr; gap: 24px; margin-top: 20px; }
     .intro { font-size: 1.15rem; margin-top: 36px; }
   }
 </style>
@@ -62,49 +65,65 @@
     </div>
   </div></header>
 
-  <section class="screen"><div class="in proj">
+  <section class="screen"><div class="in proj" style="--ar:1.893">
     <img src="images/concorso-build.jpg" alt="Concorso's build screen: a parts palette on the left and a vessel on calm water with its reflection below." width="1800" height="951">
     <div class="txt">
+      <div class="a">
     <h2>Concorso</h2>
     <p class="meta">In development</p>
     <p class="about">Build a vehicle like you were Leonardo da Vinci, then drive it. A Renaissance game about machines inspired by his designs.</p>
+      </div>
+      <div class="b">
     <h4>Old but gold</h4>
     <p class="story">The water reflection is an old trick. The camera renders the world a second time through a mirrored matrix, with its near plane tilted to the water surface so nothing below the water gets drawn. It is cheap, so it runs on almost any machine, and it still looks good.</p>
+      </div>
     </div>
   </div></section>
 
-  <section class="screen"><div class="in proj">
+  <section class="screen"><div class="in proj" style="--ar:1.858">
     <img src="images/dophlin.jpg" alt="Dophlin: a small elf character on a grassy bank above a river, with blocky trees and cliffs fading into haze." width="1800" height="969">
     <div class="txt">
+      <div class="a">
     <h2>Dophlin</h2>
     <p class="meta">Unity, Blender, Python · Open source</p>
     <p class="about">A PS1-style exploration game with a procedurally generated world. Python scripts in Blender generate it, and Unity renders it with custom shaders.</p>
+      </div>
+      <div class="b">
     <h4>Distant shadows</h4>
     <p class="story">The world never moves, so its shadows don't have to be redrawn every frame. The sun's shadow is drawn once into a set of nested maps, each wider than the last, and the largest covers the whole island. A map is only redrawn when the sun has turned enough or the camera leaves its box, and its texel grid snaps in place so shadows don't shimmer. Shadows reach the horizon, and it all runs on a non-gaming laptop.</p>
     <p class="link"><a href="https://github.com/ZacharieMenetrier/dophlin">github.com/ZacharieMenetrier/dophlin</a></p>
+      </div>
     </div>
   </div></section>
 
-  <section class="screen"><div class="in proj">
+  <section class="screen"><div class="in proj" style="--ar:1.593">
     <img src="images/lucarne.png" alt="Lucarne's pixel editor open on a small pixel art scene: a cottage, characters, animals and a sword in a stone, with the sprite list on the right." width="1800" height="1130">
     <div class="txt">
+      <div class="a">
     <h2>Lucarne</h2>
     <p class="meta">TypeScript · Open source</p>
     <p class="about">A pixel art game engine with its own editors for sprites, maps, music and sound effects. Open source.</p>
+      </div>
+      <div class="b">
     <h4>Pixel art reinvented</h4>
     <p class="story">Pixel art editors often show one sprite at a time. In Lucarne all the assets sit on one big canvas, like a mood board, so I can compare them side by side and check animations next to everything else. It has improved my workflow a lot.</p>
     <p class="link"><a href="https://github.com/ZacharieMenetrier/lucarne">github.com/ZacharieMenetrier/lucarne</a></p>
+      </div>
     </div>
   </div></section>
 
-  <section class="screen"><div class="in proj">
+  <section class="screen"><div class="in proj" style="--ar:1.779">
     <img src="images/cranked.jpg" alt="Cranked: a rider in a yellow jersey on a dirt trail between two timing gates, with grass, pines and misty mountains around." width="1800" height="1012">
     <div class="txt">
+      <div class="a">
     <h2>Cranked</h2>
     <p class="about">A downhill mountain bike game from Session Syndicate. I was lead programmer, working on the physics, the terrain and the UI.</p>
+      </div>
+      <div class="b">
     <h4>Erosion simulation</h4>
     <p class="story">Cranked's mountains start as a base mesh that I run through an erosion simulation, so the slopes and gullies come from the simulation and not from hand sculpting. I also wrote the bike physics. That part is the studio's secret, so I can't say how it works.</p>
     <p class="link"><a href="https://store.steampowered.com/app/3989790">store.steampowered.com/app/3989790</a></p>
+      </div>
     </div>
   </div></section>
 
